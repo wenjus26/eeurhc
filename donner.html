@@ -39,14 +39,15 @@
         <div class="top-ticker-wrap" aria-label="Annonce officielle Plateforme e-Talents">
           <span class="ticker-badge">e-Talents</span>
           <div class="ticker-track">
+            <!-- À COMPLÉTER : Confirmer l'URL de production de la plateforme e-Talents -->
             <div class="ticker-content">
-              <a href="https://stg-e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
-                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">stg-e-talents.eeurhc.org</strong></span>
+              <a href="https://e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
+                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">e-talents.eeurhc.org</strong></span>
                 <span aria-hidden="true">→</span>
               </a>
               <span class="ticker-separator">•</span>
-              <a href="https://stg-e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
-                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">stg-e-talents.eeurhc.org</strong></span>
+              <a href="https://e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
+                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">e-talents.eeurhc.org</strong></span>
                 <span aria-hidden="true">→</span>
               </a>
               <span class="ticker-separator">•</span>
@@ -221,15 +222,25 @@
         </div>
 
         <div class="fade-in">
-          <form class="faith-statement-card" onsubmit="handleGeneralSubmit(event, 'Votre promesse d\'offrande a été enregistrée avec succès. Vous recevrez les instructions par message. Que Dieu bénisse votre générosité !')">
-            <span class="section-tag" style="color: var(--red-urhc);">Participer</span>
-            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--blue-primary); margin-bottom: 1.2rem;">
-              Faire une Offrande ou Régler sa Dîme
+          <form class="faith-statement-card" action="https://api.web3forms.com/submit" method="POST" data-web3forms data-success-message="Demande d'intention de don reçue. Aucun débit n'a été effectué en ligne : le secrétariat ou la trésorerie vous contactera rapidement pour le suivi.">
+            <!-- À COMPLÉTER : Remplacer A_COMPLETER_CLE_WEB3FORMS par votre clé publique Web3Forms -->
+            <input type="hidden" name="access_key" value="A_COMPLETER_CLE_WEB3FORMS">
+            <input type="hidden" name="subject" value="[URHC] Nouvelle intention de don / offrande">
+            <input type="hidden" name="from_name" value="Site officiel URHC">
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <span class="section-tag" style="color: var(--red-urhc);">Intention de Don</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--blue-primary); margin-bottom: 1rem;">
+              Signaler une Offrande ou une Dîme
             </h3>
+
+            <div class="notice-donation-box" role="note">
+              <strong>Information importante :</strong> Ce formulaire <strong>n'est pas un paiement en ligne</strong> et ne prélève aucune somme. Il transmet votre intention de don au secrétariat afin de recevoir les coordonnées officielles ou un accusé de réception.
+            </div>
 
             <div class="form-group">
               <label for="giving-type" class="form-label">Nature de la Contribution *</label>
-              <select id="giving-type" class="form-select" required>
+              <select id="giving-type" name="nature_don" class="form-select" required>
                 <option value="dime">Dîme biblique</option>
                 <option value="offrande">Offrande de culte dominical</option>
                 <option value="social">Don pour l'action sociale &amp; entraide</option>
@@ -239,46 +250,51 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">Sélectionnez un Montant (FCFA)</label>
-              <div class="giving-amounts-grid">
-                <button type="button" class="giving-amount-btn" data-amount="2000">2 000</button>
-                <button type="button" class="giving-amount-btn" data-amount="5000">5 000</button>
-                <button type="button" class="giving-amount-btn active" data-amount="10000">10 000</button>
-                <button type="button" class="giving-amount-btn" data-amount="25000">25 000</button>
+              <span class="form-label" id="amount-presets-label">Sélectionnez un Montant Indicatif (FCFA)</span>
+              <div class="giving-amounts-grid" role="group" aria-labelledby="amount-presets-label">
+                <button type="button" class="giving-amount-btn" data-amount="2000" aria-pressed="false">2 000</button>
+                <button type="button" class="giving-amount-btn" data-amount="5000" aria-pressed="false">5 000</button>
+                <button type="button" class="giving-amount-btn active" data-amount="10000" aria-pressed="true">10 000</button>
+                <button type="button" class="giving-amount-btn" data-amount="25000" aria-pressed="false">25 000</button>
               </div>
             </div>
 
             <div class="form-group">
               <label for="customAmount" class="form-label">Montant Personnalisé (FCFA) *</label>
-              <input type="number" id="customAmount" class="form-input" value="10000" min="500" step="100" required>
+              <input type="number" id="customAmount" name="montant_fcfa" class="form-input" value="10000" min="500" step="100" required>
             </div>
 
             <div class="form-group">
               <label for="donor-name" class="form-label">Nom et Prénom *</label>
-              <input type="text" id="donor-name" class="form-input" placeholder="Ex. Frère Paul" required>
+              <input type="text" id="donor-name" name="nom" class="form-input" placeholder="Votre nom complet" autocomplete="name" required>
             </div>
 
             <div class="form-group">
-              <label for="donor-contact" class="form-label">Numéro de Téléphone ou Email *</label>
-              <input type="text" id="donor-contact" class="form-input" placeholder="Pour recevoir l'accusé de réception" required>
+              <label for="donor-contact" class="form-label">Téléphone (+229) ou E-mail *</label>
+              <input type="text" id="donor-contact" name="contact" class="form-input" placeholder="Ex. +229 01 XX XX XX XX ou nom@exemple.com" data-validate="contact" required>
             </div>
 
             <div class="form-group">
               <label for="donor-method" class="form-label">Mode de Versement Préféré *</label>
-              <select id="donor-method" class="form-select" required>
+              <select id="donor-method" name="mode_versement" class="form-select" required>
                 <option value="momo">Mobile Money (MTN MoMo / Moov Money)</option>
                 <option value="virement">Virement bancaire au compte de l'Église</option>
                 <option value="especes">Dépôt en espèces lors du culte dominical</option>
               </select>
             </div>
 
-            <button type="submit" class="btn btn-sacred btn-block" style="margin-top: 1rem;">
-              <span>Confirmer mon intention de don</span>
+            <div class="form-consent">
+              <input type="checkbox" id="donor-consent" name="consentement" required>
+              <label for="donor-consent">
+                J'accepte que mes informations soient transmises au secrétariat de l'URHC pour le suivi de ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>. *
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-sacred btn-block">
+              <span>Transmettre mon intention de don</span>
             </button>
 
-            <p style="font-size: 0.76rem; color: var(--text-light); text-align: center; margin-top: 1rem;">
-              Processus d'intendance transparent et sécurisé.
-            </p>
+            <div class="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>
 
@@ -302,12 +318,15 @@
           <div class="editorial-card fade-in">
             <div class="card-body">
               <span class="card-badge" style="position: static; display: inline-block; margin-bottom: 1rem;">Canal 01</span>
-              <h3 class="card-title">Mobile Money</h3>
+              <h3 class="card-title">Mobile Money (MTN / Moov)</h3>
               <p class="card-text">
-                Règlement rapide et sans déplacement via les services MTN MoMo et Moov Money disponibles sur l'ensemble du territoire national.
+                Règlement direct via MTN MoMo et Moov Money sur les comptes officiels de l'Église.
               </p>
-              <div style="background: #F1F4F9; padding: 0.85rem; font-size: 0.82rem; color: var(--text-muted); margin-top: auto;">
-                <strong>Instruction :</strong> Contactez le trésorier lors du culte ou remplissez le formulaire pour obtenir le code marchand officiel.
+              <!-- À COMPLÉTER : Numéros officiels MTN MoMo et Moov Money + nom du titulaire -->
+              <div style="background: #F1F4F9; padding: 0.95rem; font-size: 0.84rem; color: var(--text-body); margin-top: auto; line-height: 1.6;">
+                <p><strong>MTN MoMo :</strong> [À COMPLÉTER : Numéro / Code marchand MTN MoMo]</p>
+                <p><strong>Moov Money :</strong> [À COMPLÉTER : Numéro / Code marchand Moov Money]</p>
+                <p><strong>Titulaire :</strong> [À COMPLÉTER : Intitulé officiel du compte URHC]</p>
               </div>
             </div>
           </div>
@@ -317,10 +336,14 @@
               <span class="card-badge" style="position: static; display: inline-block; margin-bottom: 1rem;">Canal 02</span>
               <h3 class="card-title">Virement Bancaire</h3>
               <p class="card-text">
-                Idéal pour les membres résidant à l'étranger, les partenaires d'œuvres missionnaires ou les virements d'offrandes mensuelles régulières.
+                Idéal pour les membres résidant à l'étranger, les partenaires d'œuvres missionnaires ou les virements réguliers.
               </p>
-              <div style="background: #F1F4F9; padding: 0.85rem; font-size: 0.82rem; color: var(--text-muted); margin-top: auto;">
-                <strong>Instruction :</strong> Les coordonnées bancaires (RIB / IBAN) sont délivrées par le secrétariat administratif sur simple demande.
+              <!-- À COMPLÉTER : Coordonnées bancaires officielles (Banque, Titulaire, RIB/IBAN, Code SWIFT) -->
+              <div style="background: #F1F4F9; padding: 0.95rem; font-size: 0.84rem; color: var(--text-body); margin-top: auto; line-height: 1.6;">
+                <p><strong>Banque :</strong> [À COMPLÉTER : Nom de la banque]</p>
+                <p><strong>Titulaire :</strong> [À COMPLÉTER : Intitulé du compte URHC]</p>
+                <p><strong>RIB / IBAN :</strong> [À COMPLÉTER : Numéro de compte / IBAN]</p>
+                <p><strong>Code BIC / SWIFT :</strong> [À COMPLÉTER : Code SWIFT]</p>
               </div>
             </div>
           </div>
@@ -352,7 +375,19 @@
           <div class="footer-logo-wrap">
             <img src="assets/images/logo-urhc.jpg" alt="Logo URHC" class="footer-logo-img" width="42" height="40">
             <span class="footer-brand-title">URHC</span>
+            <div class="footer-contact-list">
+            <!-- À COMPLÉTER : Coordonnées officielles de l'URHC -->
+            <span><strong>Adresse :</strong> [À COMPLÉTER : Adresse complète, Bénin]</span>
+            <span><strong>Tél. :</strong> <a href="tel:+22900000000">[À COMPLÉTER : +229 01 XX XX XX XX]</a></span>
+            <span><strong>WhatsApp :</strong> <a href="https://wa.me/22900000000" target="_blank" rel="noopener noreferrer">[À COMPLÉTER : WhatsApp]</a></span>
+            <span><strong>E-mail :</strong> <a href="mailto:contact@eeurhc.org">[À COMPLÉTER : contact@eeurhc.org]</a></span>
           </div>
+          <div class="footer-social-links" aria-label="Réseaux sociaux officiels">
+            <!-- À COMPLÉTER : Liens officiels réseaux sociaux URHC -->
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Facebook</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">YouTube</a>
+          </div>
+        </div>
           <p class="footer-desc">
             Église Évangélique Union Renaissance d’Hommes en Christ. Fondée en 1973 au Bénin, consacrée à l'édification des disciples, à la prédication de l'Évangile et à la gloire du Seigneur Jésus-Christ.
           </p>

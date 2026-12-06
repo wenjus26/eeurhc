@@ -41,14 +41,15 @@
         <div class="top-ticker-wrap" aria-label="Annonce officielle Plateforme e-Talents">
           <span class="ticker-badge">e-Talents</span>
           <div class="ticker-track">
+            <!-- À COMPLÉTER : Confirmer l'URL de production de la plateforme e-Talents -->
             <div class="ticker-content">
-              <a href="https://stg-e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
-                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">stg-e-talents.eeurhc.org</strong></span>
+              <a href="https://e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
+                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">e-talents.eeurhc.org</strong></span>
                 <span aria-hidden="true">→</span>
               </a>
               <span class="ticker-separator">•</span>
-              <a href="https://stg-e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
-                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">stg-e-talents.eeurhc.org</strong></span>
+              <a href="https://e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
+                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">e-talents.eeurhc.org</strong></span>
                 <span aria-hidden="true">→</span>
               </a>
               <span class="ticker-separator">•</span>
@@ -451,92 +452,16 @@
           </p>
         </div>
 
-        <div class="sermon-player-box fade-in" role="region" aria-label="Lecteur audio de prédication">
-          <div class="sermon-player-header">
-            <div class="sermon-now-playing">
-              <span class="now-playing-label">Message en cours d'écoute</span>
-              <h3 class="now-playing-title" id="currentSermonTitle">L'Offrande Vivante et le Renouvellement de l'Intelligence</h3>
-              <p class="now-playing-preacher" id="currentSermonPreacher">Série : Marcher dans la Grâce • Référence : Romains 12:1-2</p>
-            </div>
-            <a href="predications-medias.html" class="btn btn-secondary">
-              <span>Toutes les archives</span>
-            </a>
-          </div>
-
-          <div class="audio-controls">
-            <button type="button" class="btn-play-pause" id="btnPlayPause" aria-label="Écouter la prédication">
-              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-              <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" width="22" height="22" style="display:none;" aria-hidden="true">
-                <rect x="6" y="4" width="4" height="16"></rect>
-                <rect x="14" y="4" width="4" height="16"></rect>
-              </svg>
-            </button>
-
-            <div class="audio-progress-bar-wrap">
-              <div class="audio-progress-bar" id="audioProgressBar" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100">
-                <div class="audio-progress-fill" id="audioProgressFill"></div>
-              </div>
-              <div class="audio-timestamps">
-                <span id="audioCurrentTime">14:14</span>
-                <span id="audioTotalTime">45:32</span>
-              </div>
-            </div>
+        <!-- Liste pilotée dynamiquement par data/predications.json -->
+        <div id="homeSermonsGrid" class="grid-3" aria-live="polite">
+          <div class="empty-state-box">
+            <p style="font-size: 0.94rem; color: var(--text-muted);">Chargement des prédications en cours…</p>
           </div>
         </div>
-
-        <div class="grid-3">
-          <article class="editorial-card fade-in">
-            <div class="card-body">
-              <div class="card-meta">
-                <span>Culte Dominical</span>
-                <span>•</span>
-                <span>Durée : 42 min</span>
-              </div>
-              <h3 class="card-title">La Puissance de l'Intercession en Assemblée</h3>
-              <p class="card-text">
-                Comment la prière collective fervente et continue renverse les obstacles spirituels et fait descendre la paix divine dans les foyers.
-              </p>
-              <button type="button" class="btn btn-primary btn-block" onclick="selectSermon('La Puissance de l\'Intercession en Assemblée', 'Série : Prier sans cesse • Actes 12:5', '42 min')">
-                <span>Écouter ce message</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="editorial-card fade-in">
-            <div class="card-body">
-              <div class="card-meta">
-                <span>Étude Biblique</span>
-                <span>•</span>
-                <span>Durée : 38 min</span>
-              </div>
-              <h3 class="card-title">L'Alliance Scellée et la Fidélité de Dieu</h3>
-              <p class="card-text">
-                Comprendre la certitude des promesses éternelles accordées par le sang de l'alliance nouvelle et vivre dans la plénitude du salut.
-              </p>
-              <button type="button" class="btn btn-primary btn-block" onclick="selectSermon('L\'Alliance Scellée et la Fidélité de Dieu', 'Série : Les Fondements Éternels • Hébreux 9:15', '38 min')">
-                <span>Écouter ce message</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="editorial-card fade-in">
-            <div class="card-body">
-              <div class="card-meta">
-                <span>Enseignement</span>
-                <span>•</span>
-                <span>Durée : 46 min</span>
-              </div>
-              <h3 class="card-title">Garder son Cœur Plus que Toute Autre Chose</h3>
-              <p class="card-text">
-                La discipline spirituelle des pensées et la veille intérieure face aux séductions contemporaines pour plaire au Seigneur.
-              </p>
-              <button type="button" class="btn btn-primary btn-block" onclick="selectSermon('Garder son Cœur Plus que Toute Autre Chose', 'Série : Sagesse selon Dieu • Proverbes 4:23', '46 min')">
-                <span>Écouter ce message</span>
-              </button>
-            </div>
-          </article>
+        <div style="text-align: center; margin-top: 2.5rem;" class="fade-in">
+          <a href="predications-medias.html" class="btn btn-secondary">
+            <span>Voir la page Prédications &amp; Médias</span>
+          </a>
         </div>
 
       </div>
@@ -614,7 +539,7 @@
               <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: auto; border-top: 1px solid #F1F4F9; padding-top: 1rem;">
                 <img src="assets/images/testimonial-1.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
                 <div>
-                  <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--blue-primary); margin-bottom: 2px;">Témoignage de Restauration</h4>
+                  <h3 style="font-size: 0.92rem; font-weight: 700; color: var(--blue-primary); margin-bottom: 2px;">Témoignage de Restauration</h3>
                   <span style="font-size: 0.76rem; color: var(--text-light);">Membre de l'assemblée locale</span>
                 </div>
               </div>
@@ -629,7 +554,7 @@
               <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: auto; border-top: 1px solid #F1F4F9; padding-top: 1rem;">
                 <img src="assets/images/testimonial-2.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
                 <div>
-                  <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--blue-primary); margin-bottom: 2px;">Témoignage de la Jeunesse</h4>
+                  <h3 style="font-size: 0.92rem; font-weight: 700; color: var(--blue-primary); margin-bottom: 2px;">Témoignage de la Jeunesse</h3>
                   <span style="font-size: 0.76rem; color: var(--text-light);">Engagement au sein du chœur</span>
                 </div>
               </div>
@@ -644,7 +569,7 @@
               <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: auto; border-top: 1px solid #F1F4F9; padding-top: 1rem;">
                 <img src="assets/images/testimonial-3.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
                 <div>
-                  <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--blue-primary); margin-bottom: 2px;">Témoignage de Délivrance</h4>
+                  <h3 style="font-size: 0.92rem; font-weight: 700; color: var(--blue-primary); margin-bottom: 2px;">Témoignage de Délivrance</h3>
                   <span style="font-size: 0.76rem; color: var(--text-light);">Responsable de cellule de prière</span>
                 </div>
               </div>
@@ -692,7 +617,19 @@
           <div class="footer-logo-wrap">
             <img src="assets/images/logo-urhc.jpg" alt="Logo URHC" class="footer-logo-img" width="42" height="40">
             <span class="footer-brand-title">URHC</span>
+            <div class="footer-contact-list">
+            <!-- À COMPLÉTER : Coordonnées officielles de l'URHC -->
+            <span><strong>Adresse :</strong> [À COMPLÉTER : Adresse complète, Bénin]</span>
+            <span><strong>Tél. :</strong> <a href="tel:+22900000000">[À COMPLÉTER : +229 01 XX XX XX XX]</a></span>
+            <span><strong>WhatsApp :</strong> <a href="https://wa.me/22900000000" target="_blank" rel="noopener noreferrer">[À COMPLÉTER : WhatsApp]</a></span>
+            <span><strong>E-mail :</strong> <a href="mailto:contact@eeurhc.org">[À COMPLÉTER : contact@eeurhc.org]</a></span>
           </div>
+          <div class="footer-social-links" aria-label="Réseaux sociaux officiels">
+            <!-- À COMPLÉTER : Liens officiels réseaux sociaux URHC -->
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Facebook</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">YouTube</a>
+          </div>
+        </div>
           <p class="footer-desc">
             Église Évangélique Union Renaissance d’Hommes en Christ. Fondée en 1973 au Bénin, consacrée à l'édification des disciples, à la prédication de l'Évangile et à la gloire du Seigneur Jésus-Christ.
           </p>

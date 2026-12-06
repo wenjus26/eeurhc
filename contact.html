@@ -39,14 +39,15 @@
         <div class="top-ticker-wrap" aria-label="Annonce officielle Plateforme e-Talents">
           <span class="ticker-badge">e-Talents</span>
           <div class="ticker-track">
+            <!-- À COMPLÉTER : Confirmer l'URL de production de la plateforme e-Talents -->
             <div class="ticker-content">
-              <a href="https://stg-e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
-                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">stg-e-talents.eeurhc.org</strong></span>
+              <a href="https://e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
+                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">e-talents.eeurhc.org</strong></span>
                 <span aria-hidden="true">→</span>
               </a>
               <span class="ticker-separator">•</span>
-              <a href="https://stg-e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
-                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">stg-e-talents.eeurhc.org</strong></span>
+              <a href="https://e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
+                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">e-talents.eeurhc.org</strong></span>
                 <span aria-hidden="true">→</span>
               </a>
               <span class="ticker-separator">•</span>
@@ -187,9 +188,25 @@
 
           <div style="display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2.5rem;">
             <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 1.2rem 1.4rem;">
-              <span class="section-tag" style="margin-bottom: 0.2rem;">Assemblée Mère</span>
-              <p style="font-weight: 700; color: var(--blue-primary); font-size: 1.05rem;">République du Bénin</p>
+              <span class="section-tag" style="margin-bottom: 0.2rem;">Adresse du Sanctuaire</span>
+              <!-- À COMPLÉTER : Adresse postale complète de l'Assemblée Mère URHC (quartier, rue, ville, BP) -->
+              <p style="font-weight: 700; color: var(--blue-primary); font-size: 1.05rem;">[À COMPLÉTER : Adresse complète, Quartier, Ville — République du Bénin]</p>
               <p style="font-size: 0.88rem; color: var(--text-muted);">Fondée en 1973 • Siège Spirituel de l'URHC</p>
+            </div>
+
+            <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 1.2rem 1.4rem;">
+              <span class="section-tag" style="margin-bottom: 0.2rem;">Contacts Directs</span>
+              <!-- À COMPLÉTER : Numéro de téléphone officiel (+229...), lien WhatsApp (wa.me/229...) et e-mail officiel -->
+              <ul style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.92rem; color: var(--text-body); margin-top: 0.4rem;">
+                <li><strong>Téléphone :</strong> <a href="tel:+22900000000" style="color: var(--blue-primary); text-decoration: underline;">[À COMPLÉTER : +229 01 XX XX XX XX]</a></li>
+                <li><strong>WhatsApp :</strong> <a href="https://wa.me/22900000000" target="_blank" rel="noopener noreferrer" style="color: var(--blue-primary); text-decoration: underline;">[À COMPLÉTER : Écrire sur WhatsApp]</a></li>
+                <li><strong>E-mail :</strong> <a href="mailto:contact@eeurhc.org" style="color: var(--blue-primary); text-decoration: underline;">[À COMPLÉTER : contact@eeurhc.org]</a></li>
+              </ul>
+              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.9rem;">
+                <!-- À COMPLÉTER : URLs officielles des réseaux sociaux URHC -->
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.45rem 0.9rem; min-height: 36px; font-size: 0.76rem;">Facebook [À COMPLÉTER]</a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.45rem 0.9rem; min-height: 36px; font-size: 0.76rem;">YouTube [À COMPLÉTER]</a>
+              </div>
             </div>
 
             <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 1.2rem 1.4rem;">
@@ -214,24 +231,30 @@
         </div>
 
         <div class="fade-in">
-          <form class="faith-statement-card" onsubmit="handleGeneralSubmit(event, 'Votre message a été transmis avec succès au secrétariat pastoral. Que le Seigneur vous bénisse !')">
+          <form class="faith-statement-card" action="https://api.web3forms.com/submit" method="POST" data-web3forms data-success-message="Votre message a bien été transmis au secrétariat pastoral. Nous vous répondrons dans les meilleurs délais.">
+            <!-- À COMPLÉTER : Remplacer A_COMPLETER_CLE_WEB3FORMS par votre clé publique Web3Forms (https://web3forms.com) -->
+            <input type="hidden" name="access_key" value="A_COMPLETER_CLE_WEB3FORMS">
+            <input type="hidden" name="subject" value="[URHC] Nouveau message depuis le formulaire de contact">
+            <input type="hidden" name="from_name" value="Site officiel URHC">
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
             <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--blue-primary); margin-bottom: 1.4rem;">
               Écrire au Secrétariat
             </h3>
 
             <div class="form-group">
               <label for="contact-name" class="form-label">Nom et Prénom *</label>
-              <input type="text" id="contact-name" class="form-input" placeholder="Votre nom complet" required>
+              <input type="text" id="contact-name" name="nom" class="form-input" placeholder="Votre nom complet" autocomplete="name" required>
             </div>
 
             <div class="form-group">
-              <label for="contact-coords" class="form-label">Numéro de Téléphone ou Email *</label>
-              <input type="text" id="contact-coords" class="form-input" placeholder="Pour vous répondre rapidement" required>
+              <label for="contact-coords" class="form-label">Numéro de Téléphone (+229) ou E-mail *</label>
+              <input type="text" id="contact-coords" name="contact" class="form-input" placeholder="Ex. +229 01 XX XX XX XX ou nom@exemple.com" data-validate="contact" required>
             </div>
 
             <div class="form-group">
               <label for="contact-reason" class="form-label">Objet de Votre Message *</label>
-              <select id="contact-reason" class="form-select" required>
+              <select id="contact-reason" name="objet" class="form-select" required>
                 <option value="">Sélectionnez un motif...</option>
                 <option value="visite">Planifier une première visite au culte</option>
                 <option value="priere">Déposer une requête de prière confidentielle</option>
@@ -244,15 +267,44 @@
 
             <div class="form-group">
               <label for="contact-text" class="form-label">Votre Message *</label>
-              <textarea id="contact-text" class="form-textarea" placeholder="Partagez-nous votre besoin, votre question ou votre requête..." required></textarea>
+              <textarea id="contact-text" name="message" class="form-textarea" placeholder="Partagez-nous votre besoin, votre question ou votre requête..." required></textarea>
+            </div>
+
+            <div class="form-consent">
+              <input type="checkbox" id="contact-consent" name="consentement" required>
+              <label for="contact-consent">
+                J'accepte que mes informations soient traitées par le secrétariat de l'URHC pour répondre à ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>. *
+              </label>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">
               <span>Envoyer mon message</span>
             </button>
+
+            <div class="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>
 
+      </div>
+    </section>
+
+    <section class="site-container" style="padding: 0 1.5rem 5.5rem;" aria-labelledby="map-section-title">
+      <div class="section-header-center fade-in" style="margin-bottom: 2.2rem;">
+        <span class="section-tag">Localisation</span>
+        <h2 class="section-title" id="map-section-title">Plan d'Accès au Sanctuaire</h2>
+        <div class="section-divider"></div>
+      </div>
+      <!-- À COMPLÉTER : Remplacer data-map-query par les coordonnées GPS exactes (ex. 6.3703,2.3912) ou l'adresse précise du temple -->
+      <div class="map-lite-box fade-in" data-map-container data-map-query="Cotonou, Bénin">
+        <p style="font-size: 0.95rem; color: var(--text-body); max-width: 560px;">
+          Pour protéger votre vie privée, la carte interactive Google Maps n'est chargée qu'après votre clic.
+        </p>
+        <p style="font-size: 0.84rem; color: var(--text-muted);">
+          [À COMPLÉTER : Adresse exacte et repères d'accès au temple URHC]
+        </p>
+        <button type="button" class="btn btn-primary" data-map-trigger>
+          <span>Afficher la carte Google Maps</span>
+        </button>
       </div>
     </section>
 
@@ -320,7 +372,19 @@
           <div class="footer-logo-wrap">
             <img src="assets/images/logo-urhc.jpg" alt="Logo URHC" class="footer-logo-img" width="42" height="40">
             <span class="footer-brand-title">URHC</span>
+            <div class="footer-contact-list">
+            <!-- À COMPLÉTER : Coordonnées officielles de l'URHC -->
+            <span><strong>Adresse :</strong> [À COMPLÉTER : Adresse complète, Bénin]</span>
+            <span><strong>Tél. :</strong> <a href="tel:+22900000000">[À COMPLÉTER : +229 01 XX XX XX XX]</a></span>
+            <span><strong>WhatsApp :</strong> <a href="https://wa.me/22900000000" target="_blank" rel="noopener noreferrer">[À COMPLÉTER : WhatsApp]</a></span>
+            <span><strong>E-mail :</strong> <a href="mailto:contact@eeurhc.org">[À COMPLÉTER : contact@eeurhc.org]</a></span>
           </div>
+          <div class="footer-social-links" aria-label="Réseaux sociaux officiels">
+            <!-- À COMPLÉTER : Liens officiels réseaux sociaux URHC -->
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Facebook</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">YouTube</a>
+          </div>
+        </div>
           <p class="footer-desc">
             Église Évangélique Union Renaissance d’Hommes en Christ. Fondée en 1973 au Bénin, consacrée à l'édification des disciples, à la prédication de l'Évangile et à la gloire du Seigneur Jésus-Christ.
           </p>

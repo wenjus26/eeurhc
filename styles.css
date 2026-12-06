@@ -43,8 +43,8 @@
   
   --text-title: #001F3E;
   --text-body: #202B3A;
-  --text-muted: #5A6A80;
-  --text-light: #7E8C9F;
+  --text-muted: #4E5E73;
+  --text-light: #59677B;
   --text-white: #FFFFFF;
 
   
@@ -1686,7 +1686,7 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 1.5rem;
   font-size: 0.82rem;
-  color: #64748B;
+  color: #CBD5E1;
   flex-wrap: wrap;
 }
 
@@ -1931,4 +1931,268 @@ section[style*="var(--bg-surface)"],
     linear-gradient(to right, rgba(0, 31, 62, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(0, 31, 62, 0.06) 1px, transparent 1px) !important;
   background-size: var(--grid-size) !important;
+}
+
+/* ============================================================
+   COMPOSANTS AJOUTÉS (FORMULAIRES RÉELS, MÉDIAS, CARTE, FOOTER)
+   ============================================================ */
+
+/* Anti-spam honeypot masqué hors flux */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Case de consentement RGPD / APDP Bénin */
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 1.2rem 0 1.4rem;
+  font-size: 0.84rem;
+  color: var(--text-body);
+  line-height: 1.55;
+}
+
+.form-consent input[type="checkbox"] {
+  margin-top: 0.22rem;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--blue-primary);
+  cursor: pointer;
+}
+
+.form-consent a {
+  color: var(--red-urhc);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-consent a:hover {
+  color: var(--blue-primary);
+}
+
+/* États de validation et retour serveur des formulaires */
+.form-field-error {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--red-urhc);
+  margin-top: 0.2rem;
+}
+
+.form-input[aria-invalid="true"],
+.form-select[aria-invalid="true"],
+.form-textarea[aria-invalid="true"] {
+  border-color: var(--red-urhc);
+  box-shadow: 0 0 0 1px var(--red-urhc);
+}
+
+.form-status {
+  margin-top: 1.2rem;
+  padding: 1rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.55;
+  border-left: 4px solid transparent;
+  display: none;
+}
+
+.form-status.is-visible {
+  display: block;
+}
+
+.form-status-success {
+  background: #ECFDF5;
+  color: #065F46;
+  border-color: #059669;
+}
+
+.form-status-error {
+  background: #FEF2F2;
+  color: #991B1B;
+  border-color: var(--red-urhc);
+}
+
+.btn:disabled,
+.btn[aria-busy="true"] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Lecteur audio natif et vidéo lite au clic */
+.sermon-audio {
+  width: 100%;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  height: 44px;
+}
+
+.video-lite {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--blue-primary);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.video-lite iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-lite-btn {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, rgba(0, 31, 62, 0.92), rgba(18, 52, 90, 0.88));
+  color: #FFFFFF;
+  border: 0;
+  cursor: pointer;
+  padding: 1.2rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.video-lite-btn:hover {
+  background: linear-gradient(135deg, rgba(177, 11, 14, 0.9), rgba(0, 31, 62, 0.92));
+}
+
+.video-lite-play {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--red-urhc);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--blue-urhc);
+  padding: 2rem;
+  color: var(--text-body);
+}
+
+/* Carte Google Maps chargée au clic */
+.map-lite-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 2rem;
+  text-align: center;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.map-lite-iframe {
+  width: 100%;
+  height: 360px;
+  border: 1px solid var(--border-subtle);
+  display: block;
+}
+
+/* Coordonnées & liens légaux dans le pied de page */
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  color: #CBD5E1;
+}
+
+.footer-contact-list a {
+  color: #E2E8F0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-contact-list a:hover {
+  color: #FFFFFF;
+}
+
+.footer-social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #E2E8F0;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.footer-social-link:hover {
+  background: var(--red-urhc);
+  border-color: var(--red-urhc);
+  color: #FFFFFF;
+}
+
+.footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.footer-legal-links a {
+  color: #CBD5E1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-legal-links a:hover {
+  color: #FFFFFF;
+}
+
+/* Badge marqueur À COMPLÉTER discret pour le propriétaire */
+.notice-donation-box {
+  background: #FFFBEB;
+  border: 1px solid #F59E0B;
+  border-left: 4px solid #D97706;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.86rem;
+  color: #78350F;
+  line-height: 1.55;
+}
+
+.past-events-section {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.past-events-section .editorial-card {
+  opacity: 0.82;
 }

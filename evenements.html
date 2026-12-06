@@ -39,14 +39,15 @@
         <div class="top-ticker-wrap" aria-label="Annonce officielle Plateforme e-Talents">
           <span class="ticker-badge">e-Talents</span>
           <div class="ticker-track">
+            <!-- À COMPLÉTER : Confirmer l'URL de production de la plateforme e-Talents -->
             <div class="ticker-content">
-              <a href="https://stg-e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
-                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">stg-e-talents.eeurhc.org</strong></span>
+              <a href="https://e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
+                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">e-talents.eeurhc.org</strong></span>
                 <span aria-hidden="true">→</span>
               </a>
               <span class="ticker-separator">•</span>
-              <a href="https://stg-e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
-                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">stg-e-talents.eeurhc.org</strong></span>
+              <a href="https://e-talents.eeurhc.org" target="_blank" rel="noopener noreferrer" class="ticker-link">
+                <span>Plateforme e-Talents URHC : Déployez vos dons et compétences au service de l'Église — Accédez au portail : <strong class="ticker-url">e-talents.eeurhc.org</strong></span>
                 <span aria-hidden="true">→</span>
               </a>
               <span class="ticker-separator">•</span>
@@ -293,47 +294,60 @@
       </div>
     </section>
 
-    <section style="background-color: var(--bg-surface); padding: 6.5rem 1.5rem; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);" aria-labelledby="form-event-title">
+    <section id="formulaire-evenement" style="background-color: var(--bg-surface); padding: 6.5rem 1.5rem; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);" aria-labelledby="form-event-title">
       <div class="site-container-narrow fade-in">
         <div class="section-header-center">
-          <span class="section-tag">Renseignements &amp; Logistique</span>
-          <h2 class="section-title" id="form-event-title">Une Question sur un Événement ?</h2>
+          <span class="section-tag">Renseignements &amp; Inscriptions</span>
+          <h2 class="section-title" id="form-event-title">S'inscrire ou Poser une Question sur un Événement</h2>
           <div class="section-divider"></div>
           <p class="section-subtitle">
-            Remplissez ce formulaire pour recevoir le programme détaillé ou demander une assistance particulière pour le transport et l'hébergement.
+            Remplissez ce formulaire pour signaler votre participation, recevoir le programme détaillé ou demander une assistance pour le transport et l'hébergement.
           </p>
         </div>
 
-        <form class="faith-statement-card" onsubmit="handleGeneralSubmit(event, 'Votre demande de renseignements a été transmise au comité d\'organisation.')">
+        <form class="faith-statement-card" action="https://api.web3forms.com/submit" method="POST" data-web3forms data-success-message="Votre demande concernant cet événement a bien été transmise au comité d'organisation.">
+          <!-- À COMPLÉTER : Remplacer A_COMPLETER_CLE_WEB3FORMS par votre clé publique Web3Forms -->
+          <input type="hidden" name="access_key" value="A_COMPLETER_CLE_WEB3FORMS">
+          <input type="hidden" name="subject" value="[URHC] Demande / Inscription événement">
+          <input type="hidden" name="from_name" value="Site officiel URHC">
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <div class="form-group">
             <label for="event-name" class="form-label">Nom &amp; Prénoms *</label>
-            <input type="text" id="event-name" class="form-input" placeholder="Ex. Jean Dossou" required>
+            <input type="text" id="event-name" name="nom" class="form-input" placeholder="Votre nom complet" autocomplete="name" required>
           </div>
 
           <div class="form-group">
             <label for="event-choice" class="form-label">Événement Concerné *</label>
-            <select id="event-choice" class="form-select" required>
+            <select id="event-choice" name="evenement" class="form-select" required>
               <option value="">Sélectionnez un événement...</option>
-              <option value="convention">Grande Convention Annuelle (Août 2026)</option>
-              <option value="seminaire">Séminaire Doctrinal des Ouvriers (Septembre 2026)</option>
-              <option value="jeunesse">Retraite Spirituelle de Jeunesse (Octobre 2026)</option>
-              <option value="solidarite">Journée Fraternelle de Compassion (Décembre 2026)</option>
+              <option value="solidarite-2026">Journée Fraternelle de Compassion (12 Décembre 2026)</option>
+              <option value="autre">Autre événement / renseignement général</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="event-contact" class="form-label">Téléphone ou Email pour la Réponse *</label>
-            <input type="text" id="event-contact" class="form-input" placeholder="Votre numéro ou adresse de contact" required>
+            <label for="event-contact" class="form-label">Téléphone (+229) ou E-mail pour la Réponse *</label>
+            <input type="text" id="event-contact" name="contact" class="form-input" placeholder="Ex. +229 01 XX XX XX XX ou nom@exemple.com" data-validate="contact" required>
           </div>
 
           <div class="form-group">
             <label for="event-msg" class="form-label">Précisions ou Besoins Spéciaux</label>
-            <textarea id="event-msg" class="form-textarea" placeholder="Indiquez vos éventuelles questions sur l'hébergement, le transport..."></textarea>
+            <textarea id="event-msg" name="message" class="form-textarea" placeholder="Indiquez vos éventuelles questions sur l'hébergement, le transport..."></textarea>
+          </div>
+
+          <div class="form-consent">
+            <input type="checkbox" id="event-consent" name="consentement" required>
+            <label for="event-consent">
+              J'accepte que mes informations soient traitées par le comité d'organisation de l'URHC conformément à la <a href="confidentialite.html">politique de confidentialité</a>. *
+            </label>
           </div>
 
           <button type="submit" class="btn btn-primary btn-block">
             <span>Envoyer ma demande au secrétariat de l'événement</span>
           </button>
+
+          <div class="form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
     </section>
@@ -347,7 +361,19 @@
           <div class="footer-logo-wrap">
             <img src="assets/images/logo-urhc.jpg" alt="Logo URHC" class="footer-logo-img" width="42" height="40">
             <span class="footer-brand-title">URHC</span>
+            <div class="footer-contact-list">
+            <!-- À COMPLÉTER : Coordonnées officielles de l'URHC -->
+            <span><strong>Adresse :</strong> [À COMPLÉTER : Adresse complète, Bénin]</span>
+            <span><strong>Tél. :</strong> <a href="tel:+22900000000">[À COMPLÉTER : +229 01 XX XX XX XX]</a></span>
+            <span><strong>WhatsApp :</strong> <a href="https://wa.me/22900000000" target="_blank" rel="noopener noreferrer">[À COMPLÉTER : WhatsApp]</a></span>
+            <span><strong>E-mail :</strong> <a href="mailto:contact@eeurhc.org">[À COMPLÉTER : contact@eeurhc.org]</a></span>
           </div>
+          <div class="footer-social-links" aria-label="Réseaux sociaux officiels">
+            <!-- À COMPLÉTER : Liens officiels réseaux sociaux URHC -->
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">Facebook</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">YouTube</a>
+          </div>
+        </div>
           <p class="footer-desc">
             Église Évangélique Union Renaissance d’Hommes en Christ. Fondée en 1973 au Bénin, consacrée à l'édification des disciples, à la prédication de l'Évangile et à la gloire du Seigneur Jésus-Christ.
           </p>
