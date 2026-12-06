@@ -140,10 +140,14 @@ h1, h2, h3, h4, h5, h6, p, blockquote, q, span, a {
   word-wrap: break-word;
 }
 
-img, svg, picture, video {
+img, svg, video {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+picture {
+  display: contents;
 }
 
 a {

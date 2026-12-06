@@ -2,10 +2,13 @@
 <html lang="fr" dir="ltr" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#001F3E">
+  <link rel="manifest" href="site.webmanifest">
 
-  <link rel="preload" as="image" href="assets/images/hero-bg.jpg" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/hero-bg-768.avif 768w, assets/images/hero-bg.avif 1376w" imagesizes="100vw" fetchpriority="high">
 
   <title>URHC — Église Évangélique Union Renaissance d’Hommes en Christ | Site Officiel</title>
   <meta name="description" content="Site officiel de l'Église Évangélique Union Renaissance d’Hommes en Christ (URHC). Fondée en 1973 au Bénin. Une Église vivante, une foi authentique et une espérance renouvelée en Jésus-Christ.">
@@ -24,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
   <link rel="canonical" href="https://eeurhc.org/">
   <meta property="og:url" content="https://eeurhc.org/">
@@ -144,7 +147,7 @@
       
       <a href="index.html" class="brand-link" aria-label="Accueil - Église Évangélique URHC">
         <div class="brand-badge">
-          <img src="assets/images/logo-urhc.jpg" alt="Logo officiel de l'Église Évangélique URHC" class="brand-logo" width="48" height="46">
+          <picture><source type="image/avif" srcset="assets/images/logo-urhc.avif"><source type="image/webp" srcset="assets/images/logo-urhc.webp"><img src="assets/images/logo-urhc.jpg" alt="Logo officiel de l'Église Évangélique URHC" class="brand-logo" width="48" height="46" decoding="async"></picture>
         </div>
       </a>
 
@@ -245,7 +248,7 @@
 
     <section class="hero-home" aria-labelledby="hero-title">
       <div class="hero-home-bg" aria-hidden="true">
-        <img src="assets/images/hero-bg.jpg" alt="" class="hero-home-img" fetchpriority="high">
+        <picture><source type="image/avif" srcset="assets/images/hero-bg-768.avif 768w, assets/images/hero-bg.avif 1376w" sizes="100vw"><source type="image/webp" srcset="assets/images/hero-bg-768.webp 768w, assets/images/hero-bg.webp 1376w" sizes="100vw"><img src="assets/images/hero-bg.jpg" srcset="assets/images/hero-bg-768.jpg 768w, assets/images/hero-bg.jpg 1376w" sizes="100vw" alt="" class="hero-home-img" fetchpriority="high" width="1376" height="768" decoding="async"></picture>
         <div class="hero-home-overlay"></div>
       </div>
 
@@ -305,7 +308,7 @@
 
         <div class="fade-in">
           <div style="border: 1px solid var(--border-subtle); padding: 8px; background: #FFFFFF;">
-            <img src="assets/images/urhc-agontinkon-event-1.jpg" alt="Sanctuaire d'adoration de l'Église URHC" style="width: 100%; height: 380px; object-fit: cover;">
+            <picture><source type="image/avif" srcset="assets/images/urhc-agontinkon-event-1.avif"><source type="image/webp" srcset="assets/images/urhc-agontinkon-event-1.webp"><img src="assets/images/urhc-agontinkon-event-1.jpg" alt="Sanctuaire d'adoration de l'Église URHC" style="width: 100%; height: 380px; object-fit: cover;" width="1020" height="768" loading="lazy" decoding="async"></picture>
           </div>
         </div>
       </div>
@@ -370,7 +373,7 @@
 
     <section class="section-worship" aria-labelledby="worship-title">
       <div class="worship-bg" aria-hidden="true">
-        <img src="assets/images/urhc-agontinkon-event-3.jpg" alt="" class="worship-bg-img">
+        <picture><source type="image/avif" srcset="assets/images/urhc-agontinkon-event-3.avif"><source type="image/webp" srcset="assets/images/urhc-agontinkon-event-3.webp"><img src="assets/images/urhc-agontinkon-event-3.jpg" alt="" class="worship-bg-img" width="1020" height="768" loading="lazy" decoding="async"></picture>
       </div>
 
       <div class="site-container">
@@ -447,7 +450,7 @@
       <div class="grid-3">
         <article class="editorial-card fade-in">
           <div class="card-img-wrap">
-            <img src="assets/images/urhc-chorale-agontinkon.jpg" alt="Chœur et adoration à l'église" class="card-img" loading="lazy">
+            <picture><source type="image/avif" srcset="assets/images/urhc-chorale-agontinkon.avif"><source type="image/webp" srcset="assets/images/urhc-chorale-agontinkon.webp"><img src="assets/images/urhc-chorale-agontinkon.jpg" alt="Chœur et adoration à l'église" class="card-img" loading="lazy" width="1280" height="720" decoding="async"></picture>
             <span class="card-badge">Liturgie</span>
           </div>
           <div class="card-body">
@@ -464,7 +467,7 @@
 
         <article class="editorial-card fade-in">
           <div class="card-img-wrap">
-            <img src="assets/images/urhc-agontinkon-event-4.jpg" alt="Bible ouverte pour étude approfondie" class="card-img" loading="lazy">
+            <picture><source type="image/avif" srcset="assets/images/urhc-agontinkon-event-4.avif"><source type="image/webp" srcset="assets/images/urhc-agontinkon-event-4.webp"><img src="assets/images/urhc-agontinkon-event-4.jpg" alt="Bible ouverte pour étude approfondie" class="card-img" loading="lazy" width="1020" height="768" decoding="async"></picture>
             <span class="card-badge">Édification</span>
           </div>
           <div class="card-body">
@@ -481,7 +484,7 @@
 
         <article class="editorial-card fade-in">
           <div class="card-img-wrap">
-            <img src="assets/images/urhc-agontinkon-event-5.jpg" alt="Entraide communautaire et partage" class="card-img" loading="lazy">
+            <picture><source type="image/avif" srcset="assets/images/urhc-agontinkon-event-5.avif"><source type="image/webp" srcset="assets/images/urhc-agontinkon-event-5.webp"><img src="assets/images/urhc-agontinkon-event-5.jpg" alt="Entraide communautaire et partage" class="card-img" loading="lazy" width="1020" height="768" decoding="async"></picture>
             <span class="card-badge">Compassion</span>
           </div>
           <div class="card-body">
@@ -569,7 +572,7 @@
                 « Lorsque j'ai franchi les portes de l'URHC, j'étais brisé par les épreuves. Les enseignements bibliques et la prière persévérante des frères ont restauré mon foyer et ranimé mon espérance. »
               </p>
               <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: auto; border-top: 1px solid #F1F4F9; padding-top: 1rem;">
-                <img src="assets/images/testimonial-1.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+                <picture><source type="image/avif" srcset="assets/images/testimonial-1.avif"><source type="image/webp" srcset="assets/images/testimonial-1.webp"><img src="assets/images/testimonial-1.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;" width="200" height="300" loading="lazy" decoding="async"></picture>
                 <div>
                   <h3 style="font-size: 0.92rem; font-weight: 700; color: var(--blue-primary); margin-bottom: 2px;">Témoignage de Restauration</h3>
                   <span style="font-size: 0.76rem; color: var(--text-light);">Membre de l'assemblée locale</span>
@@ -584,7 +587,7 @@
                 « À travers le département des jeunes, j'ai découvert une véritable famille spirituelle et une formation rigoureuse dans les Écritures. Cela m'a appris à vivre ma foi chrétienne sans honte. »
               </p>
               <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: auto; border-top: 1px solid #F1F4F9; padding-top: 1rem;">
-                <img src="assets/images/testimonial-2.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+                <picture><source type="image/avif" srcset="assets/images/testimonial-2.avif"><source type="image/webp" srcset="assets/images/testimonial-2.webp"><img src="assets/images/testimonial-2.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;" width="200" height="300" loading="lazy" decoding="async"></picture>
                 <div>
                   <h3 style="font-size: 0.92rem; font-weight: 700; color: var(--blue-primary); margin-bottom: 2px;">Témoignage de la Jeunesse</h3>
                   <span style="font-size: 0.76rem; color: var(--text-light);">Engagement au sein du chœur</span>
@@ -599,7 +602,7 @@
                 « La fidélité doctrinale de l'Église et la profondeur des études bibliques hebdomadaires m'ont permis de sortir de la confusion pour m'ancrer fermement dans la grâce souveraine du salut. »
               </p>
               <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: auto; border-top: 1px solid #F1F4F9; padding-top: 1rem;">
-                <img src="assets/images/testimonial-3.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+                <picture><source type="image/avif" srcset="assets/images/testimonial-3.avif"><source type="image/webp" srcset="assets/images/testimonial-3.webp"><img src="assets/images/testimonial-3.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;" width="200" height="250" loading="lazy" decoding="async"></picture>
                 <div>
                   <h3 style="font-size: 0.92rem; font-weight: 700; color: var(--blue-primary); margin-bottom: 2px;">Témoignage de Délivrance</h3>
                   <span style="font-size: 0.76rem; color: var(--text-light);">Responsable de cellule de prière</span>
@@ -647,7 +650,7 @@
         
         <div class="footer-brand">
           <div class="footer-logo-wrap">
-            <img src="assets/images/logo-urhc.jpg" alt="Logo URHC" class="footer-logo-img" width="42" height="40">
+            <picture><source type="image/avif" srcset="assets/images/logo-urhc.avif"><source type="image/webp" srcset="assets/images/logo-urhc.webp"><img src="assets/images/logo-urhc.jpg" alt="Logo URHC" class="footer-logo-img" width="42" height="40" loading="lazy" decoding="async"></picture>
             <span class="footer-brand-title">URHC</span>
             <div class="footer-contact-list">
             <!-- À COMPLÉTER : Coordonnées officielles de l'URHC -->
