@@ -1,0 +1,57 @@
+{
+  "_comment": "À COMPLÉTER : Vérifiez et mettez à jour les dates (startDate/endDate au format AAAA-MM-JJ) et les lieux exacts. Les événements dont la date de fin est dépassée basculent automatiquement dans la section « Événements passés ».",
+  "evenements": [
+    {
+      "id": "convention-2026",
+      "titre": "Grande Convention Spirituelle de la Renaissance",
+      "categorie": "convention",
+      "typeLabel": "Convention Annuelle",
+      "accentColor": "var(--red-urhc)",
+      "startDate": "2026-08-14",
+      "endDate": "2026-08-16",
+      "dateDisplay": "Du 14 au 16 Août 2026",
+      "description": "Trois journées solennelles de réveil spirituel, de prédications bibliques approfondies, de témoignages et de louange sous le thème : « Relever les ruines et bâtir pour l'éternité ».",
+      "lieu": "[À COMPLÉTER : Adresse exacte du Grand Sanctuaire URHC] • Entrée libre et gratuite.",
+      "ctaLabel": "S'inscrire à cette convention"
+    },
+    {
+      "id": "seminaire-2026",
+      "titre": "Séminaire pour Ouvriers et Responsables de Cellules",
+      "categorie": "seminaire",
+      "typeLabel": "Séminaire Doctrinal",
+      "accentColor": "var(--blue-primary)",
+      "startDate": "2026-09-26",
+      "endDate": "2026-09-26",
+      "dateDisplay": "Samedi 26 Septembre 2026",
+      "description": "Journée intensive de formation théologique et pratique à l'intention des diacres, prédicateurs laïcs et conducteurs de cellules de prière : « Conduire le troupeau avec intégrité de cœur ».",
+      "lieu": "[À COMPLÉTER : Salle de conférence URHC] • De 9h00 à 16h30.",
+      "ctaLabel": "S'inscrire au séminaire"
+    },
+    {
+      "id": "retraite-jeunesse-2026",
+      "titre": "Retraite Spirituelle de la Jeunesse Chrétienne",
+      "categorie": "jeunesse",
+      "typeLabel": "Jeunesse d'Impact",
+      "accentColor": "var(--blue-urhc)",
+      "startDate": "2026-10-23",
+      "endDate": "2026-10-25",
+      "dateDisplay": "Du 23 au 25 Octobre 2026",
+      "description": "Week-end de retraite pour les adolescents, étudiants et jeunes travailleurs : ateliers bibliques, temps de louange acoustique, mentorat et consécration.",
+      "lieu": "[À COMPLÉTER : Nom et ville du centre de retraite].",
+      "ctaLabel": "Participer à la retraite"
+    },
+    {
+      "id": "solidarite-2026",
+      "titre": "Journée Fraternelle de Compassion & Partage",
+      "categorie": "solidarite",
+      "typeLabel": "Action Sociale",
+      "accentColor": "var(--red-light)",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "dateDisplay": "Samedi 12 Décembre 2026",
+      "description": "Mobilisation de toute l'assemblée pour distribuer des colis alimentaires, des vêtements et des fournitures scolaires aux orphelinats et aux familles défavorisées.",
+      "lieu": "[À COMPLÉTER : Cour du sanctuaire URHC] • De 8h30 à 15h00.",
+      "ctaLabel": "Participer comme bénévole"
+    }
+  ]
+}

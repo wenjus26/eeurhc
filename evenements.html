@@ -205,92 +205,21 @@
         <button type="button" class="filter-tab" data-filter="solidarite" role="tab" aria-selected="false">Action Sociale</button>
       </div>
 
-      <div class="grid-2 filterable-grid">
-        
-        <article class="editorial-card filterable-item fade-in" data-category="convention" style="border-left: 4px solid var(--red-urhc);">
-          <div class="card-body">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-              <span class="section-tag" style="color: var(--red-urhc);">Convention Annuelle</span>
-              <div style="background: var(--red-urhc); color: #FFF; padding: 0.35rem 0.85rem; font-weight: 700; font-size: 0.8rem;">
-                Du 14 au 16 Août 2026
-              </div>
-            </div>
-            <h3 class="card-title">Grande Convention Spirituelle de la Renaissance</h3>
-            <p class="card-text">
-              Trois journées solennelles de réveil spirituel, de prédications bibliques approfondies, de témoignages de guérison et de louange ininterrompue sous le thème : « Relever les ruines et bâtir pour l'éternité ».
-            </p>
-            <div style="background: var(--bg-surface); padding: 0.85rem; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.4rem;">
-              <strong>Lieu :</strong> Grand Sanctuaire de l'URHC • Entrée libre et gratuite.
-            </div>
-            <button type="button" class="btn btn-primary btn-block" onclick="showToast('Votre inscription à la Grande Convention a été pré-enregistrée.')">
-              <span>S'inscrire à cette convention</span>
-            </button>
-          </div>
-        </article>
+      <!-- Événements à venir pilotés dynamiquement par data/evenements.json -->
+      <div id="eventsUpcomingGrid" class="grid-2 filterable-grid" aria-live="polite">
+        <div class="empty-state-box">
+          <p style="font-size: 0.94rem; color: var(--text-muted);">Chargement de l'agenda en cours…</p>
+        </div>
+      </div>
 
-        <article class="editorial-card filterable-item fade-in" data-category="seminaire" style="border-left: 4px solid var(--blue-primary);">
-          <div class="card-body">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-              <span class="section-tag">Séminaire Doctrinal</span>
-              <div style="background: var(--blue-primary); color: #FFF; padding: 0.35rem 0.85rem; font-weight: 700; font-size: 0.8rem;">
-                Samedi 26 Septembre 2026
-              </div>
-            </div>
-            <h3 class="card-title">Séminaire pour Ouvriers et Responsables de Cellules</h3>
-            <p class="card-text">
-              Journée intensive de formation théologique et pratique à l'intention des diacres, prédicateurs laïcs et conducteurs de cellules de prière : « Conduire le troupeau avec intégrité de cœur ».
-            </p>
-            <div style="background: var(--bg-surface); padding: 0.85rem; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.4rem;">
-              <strong>Lieu :</strong> Salle de conférence de l'Église • De 9h00 à 16h30.
-            </div>
-            <button type="button" class="btn btn-primary btn-block" onclick="showToast('Votre inscription au séminaire a été transmise.')">
-              <span>S'inscrire au séminaire</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="editorial-card filterable-item fade-in" data-category="jeunesse" style="border-left: 4px solid var(--blue-urhc);">
-          <div class="card-body">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-              <span class="section-tag">Jeunesse d'Impact</span>
-              <div style="background: var(--blue-urhc); color: #FFF; padding: 0.35rem 0.85rem; font-weight: 700; font-size: 0.8rem;">
-                Du 23 au 25 Octobre 2026
-              </div>
-            </div>
-            <h3 class="card-title">Retraite Spirituelle de la Jeunesse Chrétienne</h3>
-            <p class="card-text">
-              Week-end de retraite hors de la ville pour les adolescents, étudiants et jeunes travailleurs : ateliers bibliques, temps de louange acoustique, mentorat professionnel et consécration.
-            </p>
-            <div style="background: var(--bg-surface); padding: 0.85rem; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.4rem;">
-              <strong>Lieu :</strong> Centre de retraite chrétien • Hébergement et repas inclus.
-            </div>
-            <button type="button" class="btn btn-primary btn-block" onclick="showToast('Pré-inscription à la retraite jeunesse validée.')">
-              <span>Participer à la retraite</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="editorial-card filterable-item fade-in" data-category="solidarite" style="border-left: 4px solid var(--red-light);">
-          <div class="card-body">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-              <span class="section-tag" style="color: var(--red-urhc);">Action Sociale</span>
-              <div style="background: var(--red-urhc); color: #FFF; padding: 0.35rem 0.85rem; font-weight: 700; font-size: 0.8rem;">
-                Samedi 12 Décembre 2026
-              </div>
-            </div>
-            <h3 class="card-title">Journée Fraternelle de Compassion &amp; Partage</h3>
-            <p class="card-text">
-              Mobilisation de toute l'assemblée pour distribuer des colis alimentaires, des vêtements et des fournitures scolaires aux orphelinats et aux familles défavorisées de notre région.
-            </p>
-            <div style="background: var(--bg-surface); padding: 0.85rem; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.4rem;">
-              <strong>Lieu :</strong> Cour du sanctuaire • De 8h30 à 15h00.
-            </div>
-            <button type="button" class="btn btn-primary btn-block" onclick="showToast('Merci de rejoindre l\'équipe de bénévoles de compassion !')">
-              <span>Participer comme bénévole</span>
-            </button>
-          </div>
-        </article>
-
+      <!-- Événements passés basculés automatiquement selon la date du jour -->
+      <div id="eventsPastSection" class="past-events-section" hidden>
+        <div class="section-header" style="margin-bottom: 2rem;">
+          <span class="section-tag">Archives</span>
+          <h3 class="section-title" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Événements Passés</h3>
+          <div class="section-divider"></div>
+        </div>
+        <div id="eventsPastGrid" class="grid-2 filterable-grid"></div>
       </div>
     </section>
 
@@ -413,8 +342,12 @@
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 Église Évangélique Union Renaissance d’Hommes en Christ. Tous droits réservés.</div>
-        <div>République du Bénin • Foi • Vérité • Sanctification</div>
+        <div>&copy; <span data-current-year>2026</span> Église Évangélique Union Renaissance d’Hommes en Christ. Tous droits réservés.</div>
+        <div class="footer-legal-links">
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="sitemap.xml">Plan du site</a>
+        </div>
       </div>
     </div>
   </footer>
